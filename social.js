@@ -141,16 +141,26 @@ module.exports = function createSocial(ctx) {
 
   /* ---------- teams ---------- */
   function resetReady(team) { team.ready = {}; team.q = null; }
+  function makeTeamCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    do {
+      code = '';
+      for (let i = 0; i < 6; i++) code += chars[crypto.randomInt(chars.length)];
+    } while (Object.values(S.teams).some(t => t && t.code === code));
+    return code;
+  }
   function teamView(team) {
+    if (team && !team.code) { team.code = makeTeamCode(); save(); }
     if (!team) return null;
     const left = team.q ? Math.max(0, team.q.exp - now()) : 0;
-    return { id: team.id, leader: team.leader, mode: team.mode, open: !!team.open, max: MAXTEAM, queue: team.q && left > 0 ? { mode: team.q.mode, left } : null,
+    return { id: team.id, code: team.code, leader: team.leader, mode: team.mode, open: !!team.open, max: MAXTEAM, queue: team.q && left > 0 ? { mode: team.q.mode, left } : null,
       members: team.members.map(id => { const m = byUid(id); return { uid: id, username: m ? m.username : '?', level: m ? lvlOf(m.xp) : 1, ch: m ? m.ch || 0 : 0, status: status(id), ready: id === team.leader || !!team.ready[id], leader: id === team.leader }; }),
       chat: (teamChat.get(team.id) || []).slice(-30) };
   }
   function createTeam(me) {
     if (teamOf(me.uid)) throw new Err('You are already in a team');
-    const team = { id: nid(), leader: me.uid, members: [me.uid], mode: 'br', open: false, ready: {}, q: null, t: now() };
+    const team = { id: nid(), code: makeTeamCode(), leader: me.uid, members: [me.uid], mode: 'br', open: false, ready: {}, q: null, t: now() };
     S.teams[team.id] = team; S.tmap[me.uid] = team.id; sync([me.uid], 'team'); save(); return team;
   }
   const ensureTeam = me => teamOf(me.uid) || createTeam(me);
@@ -215,6 +225,18 @@ module.exports = function createSocial(ctx) {
     sync(t.members, 'team'); save(); return { ok: true };
   }
   function cancelQueue(me) { const t = leaderOf(me); resetReady(t); sync(t.members, 'team'); save(); return { ok: true }; }
+  function joinByCode(me, rawCode) {
+    const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!/^[A-Z0-9]{6}$/.test(code)) throw new Err('Enter a valid 6-character team code');
+    const team = Object.values(S.teams).find(t => t && t.code === code);
+    if (!team) throw new Err('Team code not found');
+    if (team.members.includes(me.uid)) return { ok: true };
+    if (team.members.length >= MAXTEAM) throw new Err('That team is full');
+    if (queued(team)) throw new Err('That team is already matchmaking');
+    leaveSoloTeam(me);
+    addMember(team, me.uid);
+    return { ok: true, message: 'Joined squad successfully' };
+  }
   function joinFriend(me, uid) {
     if (!isFriend(me.uid, uid)) throw new Err('You can only join a friend');
     const ft = teamOf(uid); if (!ft) throw new Err('Your friend is not in a team');
@@ -365,7 +387,7 @@ module.exports = function createSocial(ctx) {
         'block': () => block(u, uid), 'unblock': () => unblock(u, uid), 'report': () => report(u, uid, body.reason, body.note),
         'team/create': () => { createTeam(u); return { ok: true }; }, 'team/leave': () => leave(u), 'team/kick': () => kick(u, uid), 'team/promote': () => promote(u, uid),
         'team/mode': () => setMode(u, body.mode), 'team/ready': () => setReady(u, !!body.ready), 'team/open': () => setOpen(u, !!body.open),
-        'team/start': () => start(u), 'team/cancel': () => cancelQueue(u), 'team/join': () => joinFriend(u, uid),
+        'team/start': () => start(u), 'team/cancel': () => cancelQueue(u), 'team/join': () => joinFriend(u, uid), 'team/join-code': () => joinByCode(u, body.code),
         'invite/send': () => sendInvite(u, uid), 'invite/accept': () => acceptInvite(u, id), 'invite/decline': () => declineInvite(u, id),
         'chat': () => body.team ? chatTeamSend(u, body.text) : chatFriend(u, uid, body.text),
         'notifs/read': () => { (S.notifs[u.uid] || []).forEach(n => { n.read = true; }); save(); return { ok: true }; },
