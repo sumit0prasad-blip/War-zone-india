@@ -16,7 +16,9 @@ const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',rnd=n=>{let s='';const b=crypto.rando
 const hp_=(s,salt)=>crypto.scryptSync(s,salt,32).toString('hex');
 const same=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);};
 const sha=t=>crypto.createHash('sha256').update(t).digest('hex');
-const acct=u=>({uid:u.uid,username:u.username,ch:u.ch||0,xp:u.xp||0});
+const RANKS=[['Bronze I',0],['Bronze II',100],['Bronze III',200],['Silver I',300],['Silver II',450],['Silver III',600],['Gold I',800],['Gold II',1000],['Gold III',1250],['Platinum I',1500],['Platinum II',1800],['Platinum III',2150],['Diamond I',2500],['Diamond II',2900],['Diamond III',3350],['Heroic',3800],['Master',4500]];
+const rankFor=rp=>{let i=0;for(let n=0;n<RANKS.length;n++)if(rp>=RANKS[n][1])i=n;return RANKS[i][0];};
+const acct=u=>({uid:u.uid,username:u.username,ch:u.ch||0,xp:u.xp||0,rp:u.rp||0,rank:rankFor(u.rp||0)});
 const uidIdx=new Map(),byUid=uid=>uidIdx.get(uid),pendingReg=new Set();
 /* numeric UID system: UIDs are digits only (10000001, 10000002, ...), unique, and never change after creation.
    Old accounts that still have a WZI-XXXXXXXX id get a numeric UID ONCE (the old id is kept as legacyUid). */
@@ -102,15 +104,16 @@ server.on('upgrade',(req,sock)=>{
 setInterval(()=>{/* drop dead social sockets so friends never see ghost 'online' players */
   const n=Date.now();for(const c of socks)if(c.social&&n-c.last>75000)c.s.destroy();},15000).unref();
 /* ---------- matches (server decides health, kills, walls, winners) ---------- */
-const WP=[{dmg:20,rate:.28,rng:80,pel:1},{dmg:22,rate:.11,rng:110,pel:1},{dmg:14,rate:.07,rng:60,pel:1}];
-const MODES={br:{max:50,min:2,teams:false},cs:{max:8,min:2,teams:true}},CS_WIN=4,MAXG=3,LIM=76;
+const WP=[{dmg:20,rate:.28,rng:80,pel:1},{dmg:22,rate:.11,rng:110,pel:1},{dmg:14,rate:.07,rng:60,pel:1},{dmg:11,rate:.85,rng:28,pel:8},{dmg:95,rate:1.2,rng:220,pel:1}];
+const MODES={br:{max:50,min:1,teams:false},cs:{max:8,min:2,teams:true}},CS_WIN=4,LIM=76;
 const rooms=[],byUidP=new Map();let rid=0,pid=0;
 const online=()=>[...byUidP.values()].filter(p=>p.conn).length;
+const realCount=r=>[...r.players.values()].filter(p=>!p.isBot).length;
 const bc=(r,o)=>{for(const p of r.players.values())if(p.conn)p.conn.send(o);};
 const fin=(...a)=>a.every(Number.isFinite);
-function getRoom(mode){let r=rooms.find(r=>r.mode===mode&&r.players.size<MODES[mode].max&&r.phase!=='over');
+function getRoom(mode){let r=rooms.find(r=>r.mode===mode&&realCount(r)<MODES[mode].max&&r.phase!=='over');
   if(!r){r={id:++rid,mode,players:new Map(),phase:'wait',t:0,walls:[],wid:0,scores:{A:0,B:0},round:0,st:0};rooms.push(r);}return r;}
-function getRoomFor(mode,n){let r=rooms.find(r=>r.mode===mode&&r.players.size+n<=MODES[mode].max&&(r.phase==='wait'||r.phase==='count'));
+function getRoomFor(mode,n){let r=rooms.find(r=>r.mode===mode&&realCount(r)+n<=MODES[mode].max&&(r.phase==='wait'||r.phase==='count'));
   if(!r){r={id:++rid,mode,players:new Map(),phase:'wait',t:0,walls:[],wid:0,scores:{A:0,B:0},round:0,st:0};rooms.push(r);}return r;}
 const squadRooms=new Map();
 function squadRoom(sq,mode){let r=squadRooms.get(sq.id);if(!r||!rooms.includes(r)||r.mode!==mode||r.phase==='over'||r.phase==='live'&&![...r.players.values()].some(q=>q.sq===sq.id))r=null;
@@ -120,13 +123,65 @@ function squadTeam(r,sq,mode){r.sqSide=r.sqSide||{};
   if(!r.sqSide[sq.id]){const ld=s=>[...r.players.values()].filter(q=>q.team===s&&!q.sq).length+Object.keys(r.sqSide).filter(k=>r.sqSide[k].side===s).reduce((a,k)=>a+r.sqSide[k].size,0);
     r.sqSide[sq.id]={side:ld('A')<=ld('B')?'A':'B',size:sq.size};}
   return r.sqSide[sq.id].side;}
-const enough=(r,M)=>{const a=[...r.players.values()].filter(q=>q.conn);return a.length>=M.min&&new Set(a.map(q=>q.team)).size>=2;};
+const enough=(r,M)=>{const a=[...r.players.values()].filter(q=>q.conn);return r.mode==='br'?a.length>=1:(a.length>=M.min&&new Set(a.map(q=>q.team)).size>=2);};
 function roster(r){bc(r,{t:'roster',list:[...r.players.values()].map(p=>({id:p.id,name:p.name,team:p.team,ch:p.ch,k:p.k,d:p.d}))});}
 function spawn(r,p){const m=r.mode==='cs';let x,z;
   if(process.env.WZI_TEST_SPAWN){x=2.5;z=p.team==='A'||p.id%2?-14:14;}else
   if(m){const i=[...r.players.values()].filter(q=>q.team===p.team).indexOf(p);x=-24+i*12+(Math.random()-.5)*4;z=p.team==='A'?-60:60;}
   else{const a=Math.random()*6.283,rad=30+Math.random()*40;x=Math.cos(a)*rad;z=Math.sin(a)*rad;}
-  p.x=Math.max(-LIM,Math.min(LIM,x));p.z=Math.max(-LIM,Math.min(LIM,z));p.y=.12;p.hp=100;p.lp=Date.now();return{t:'spawn',x:p.x,y:p.y,z:p.z,hp:100,face:m?(p.team==='A'?0:Math.PI):0};}
+  p.x=Math.max(-LIM,Math.min(LIM,x));p.z=Math.max(-LIM,Math.min(LIM,z));p.y=m?.12:16;p.hp=100;p.lp=Date.now();return{t:'spawn',x:p.x,y:p.y,z:p.z,hp:100,face:m?(p.team==='A'?0:Math.PI):0};}
+
+const BOT_NAMES=['RANGER-01','VEER-07','SCOUT-12','SHADOW-04','MEDIC-09','VIKRAM-21','GHOST-03','TIGER-18','NOVA-11','FALCON-06'];
+function removeOneBot(r){
+  const b=[...r.players.values()].filter(q=>q.isBot).sort((a,z)=>z.id-a.id)[0];
+  if(!b)return false;r.players.delete(b.id);return true;
+}
+function fillBattleBots(r){
+  if(r.mode!=='br'||realCount(r)<1)return;
+  while(r.players.size<MODES.br.max){
+    const id=++pid,bot={id,uid:null,name:BOT_NAMES[id%BOT_NAMES.length]+'-'+String(id).padStart(3,'0'),
+      ch:id%6,conn:null,isBot:true,room:r,x:0,y:.12,z:0,h:0,hp:100,alive:true,k:0,d:0,lf:Date.now()+700+Math.random()*1200,
+      lp:Date.now(),gl:[],lg:0,team:'BOT-'+id,mode:'br',meds:0,armor:0,brain:Math.random()*6.28};
+    r.players.set(id,bot);Object.assign(bot,spawn(r,bot));
+  }
+}
+function makeLoot(r){
+  r.loot=[];let id=0;
+  const add=(k,i=0)=>{let x=0,z=0;for(let n=0;n<30;n++){x=(Math.random()-.5)*130;z=(Math.random()-.5)*130;if(Math.hypot(x,z)>10)break;}
+    r.loot.push({id:++id,x,z,k,i});};
+  for(let i=0;i<20;i++)add('w',i%5);
+  for(let i=0;i<12;i++)add('med');
+  for(let i=0;i<12;i++)add('ammo');
+  for(let i=0;i<8;i++)add('armor');
+  bc(r,{t:'loot',list:r.loot});
+}
+function tickBots(r,n){
+  if(r.mode!=='br'||r.phase!=='live')return;
+  const all=[...r.players.values()];
+  for(const b of all){
+    if(!b.isBot||!b.alive)continue;
+    let target=null,best=1e9;
+    for(const q of all){if(q===b||!q.alive||q.team===b.team)continue;
+      const d=Math.hypot(q.x-b.x,q.z-b.z);if(d<best){best=d;target=q;}}
+    if(!target)continue;
+    const dx=target.x-b.x,dz=target.z-b.z,d=Math.max(.001,best);
+    if(d>9){const speed=3.0;b.x+=dx/d*speed*.1;b.z+=dz/d*speed*.1;}
+    b.h=Math.atan2(-dx,-dz);
+    if(d<42&&n-b.lf>1050+Math.random()*700){
+      b.lf=n;const accuracy=Math.max(.12,.48-d/120);
+      if(Math.random()<accuracy){
+        const raw=7+Math.floor(Math.random()*7),arm=Math.min(target.armor||0,raw*.5);
+        target.armor=(target.armor||0)-arm;target.hp-=raw-arm;
+        target.conn&&target.conn.send({t:'you',hp:Math.max(0,target.hp),armor:target.armor||0});
+        if(target.hp<=0&&target.alive){
+          target.alive=false;target.d++;b.k++;
+          bc(r,{t:'kill',a:b.id,v:target.id,w:1});roster(r);
+        }
+      }
+    }
+  }
+}
+
 function onMsg(c,m){
   if(c.social){c.last=Date.now();return social.onMsg(c,m);}
   if(m.t==='join'){const mode=MODES[m.mode]?m.mode:'br',u=c.u;let p=byUidP.get(u.uid);
@@ -134,13 +189,30 @@ function onMsg(c,m){
     let r;
     if(p&&p.room&&rooms.includes(p.room)&&p.room.players.has(p.id)&&p.room.mode===mode&&p.room.phase!=='over'){r=p.room;p.conn=c;p.dc=0;c.p=p;}
     else{if(p&&p.room&&p.room.players.has(p.id)){p.room.players.delete(p.id);roster(p.room);}
-      const sq=social.squadFor(u.uid,mode);r=sq?squadRoom(sq,mode):getRoom(mode);p={sq:sq?sq.id:0,id:++pid,uid:u.uid,name:u.username,ch:u.ch||0,conn:c,room:r,x:0,y:.12,z:0,h:0,hp:100,alive:r.phase!=='live',k:0,d:0,lf:0,lp:Date.now(),gl:[],lg:0,dc:0,team:'',mode};
+      const sq=social.squadFor(u.uid,mode);r=sq?squadRoom(sq,mode):getRoom(mode);if(r.mode==='br'&&r.phase==='live')removeOneBot(r);p={sq:sq?sq.id:0,id:++pid,uid:u.uid,name:u.username,ch:u.ch||0,conn:c,room:r,x:0,y:.12,z:0,h:0,hp:100,alive:true,k:0,d:0,lf:0,lp:Date.now(),gl:[],lg:0,dc:0,team:'',mode,meds:2,armor:0};
       if(sq)p.team=squadTeam(r,sq,mode);else p.team=MODES[mode].teams?(([...r.players.values()].filter(q=>q.team==='A').length<=[...r.players.values()].filter(q=>q.team==='B').length)?'A':'B'):String(p.id);
       r.players.set(p.id,p);byUidP.set(u.uid,p);c.p=p;}
     c.send({t:'welcome',id:p.id,mode:r.mode,team:p.team,phase:r.phase,scores:r.scores,round:r.round,squad:!!p.sq});social.presence(u.uid);
-    c.send(spawn(r,p));if(!p.alive)c.send({t:'dead',msg:'Round in progress. You join the next round.'});
+    if(r.mode==='br'&&r.phase!=='live'){
+      p.alive=false;c.send({t:'status',msg:r.phase==='plane'?'Transport plane is overhead — preparing your drop':'Waiting for transport plane…'});
+      if(r.phase==='plane')c.send({t:'plane_start',seconds:Math.max(.5,(r.t-Date.now())/1000),round:r.round+1,from:{x:-92,z:-24},to:{x:92,z:24}});
+    }else{c.send(spawn(r,p));if(!p.alive)c.send({t:'dead',msg:'Round in progress. You join the next round.'});}
     c.send({t:'walls',list:r.walls.map(w=>({id:w.id,cx:w.cx,cz:w.cz,w:w.w,d:w.d,ry:w.ry}))});roster(r);return;}
   const p=c.p;if(!p||!p.conn||p.conn!==c)return;const r=p.room;
+   if(m.t==='pickup'){
+     if(!p.alive||!Array.isArray(r.loot))return;
+     const item=r.loot.find(q=>q.id===(m.id|0));if(!item||Math.hypot(item.x-p.x,item.z-p.z)>4.5)return;
+     if(item.k==='med'){if((p.meds||0)>=4)return;p.meds=(p.meds||0)+1;}
+     if(item.k==='armor')p.armor=50;
+     if(item.k==='ammo')p.ammo=(p.ammo||0)+60;
+     r.loot=r.loot.filter(q=>q.id!==item.id);bc(r,{t:'loot_remove',id:item.id});
+     c.send({t:'loot_pickup',item,meds:p.meds||0,armor:p.armor||0,ammo:p.ammo||0});return;
+   }
+   if(m.t==='med'){
+     if(!p.alive||(p.meds||0)<1||p.hp>=100)return;
+     p.meds--;p.hp=Math.min(100,p.hp+50);c.send({t:'you',hp:p.hp,armor:p.armor||0});
+     c.send({t:'inventory',meds:p.meds,armor:p.armor||0});return;
+   }
   if(m.t==='pos'){if(!p.alive||!fin(m.x,m.y,m.z,m.h))return;const n=Date.now(),dt=Math.max(.03,Math.min(1,(n-p.lp)/1000));
     if(Math.hypot(m.x-p.x,m.z-p.z)>11*dt+1.2||Math.abs(m.x)>LIM+3||Math.abs(m.z)>LIM+3){c.send({t:'fix',x:p.x,y:p.y,z:p.z});return;}
     p.lp=n;p.x=m.x;p.z=m.z;p.y=Math.max(0,Math.min(25,m.y));p.h=m.h;return;}
@@ -150,7 +222,7 @@ function onMsg(c,m){
     for(const o of r.walls)if(!(m.cx+w/2<=o.cx-o.w/2||m.cx-w/2>=o.cx+o.w/2||m.cz+d/2<=o.cz-o.d/2||m.cz-d/2>=o.cz+o.d/2)){c.send({t:'status',msg:'Cannot place Gloo Wall here'});return;}
     p.lg=n;const g={id:++r.wid,cx:m.cx,cz:m.cz,w,d,ry,hp:160,own:p.id};r.walls.push(g);p.gl.push(g.id);
     bc(r,{t:'gloo',id:g.id,cx:g.cx,cz:g.cz,w,d,ry});
-    while(p.gl.length>MAXG){rmWall(r,p.gl.shift());}return;}}
+    return;}}
 function rmWall(r,id){const i=r.walls.findIndex(w=>w.id===id);if(i<0)return;r.walls.splice(i,1);bc(r,{t:'gloo_rm',id});}
 function fire(r,p,m){
   if(!p.alive||r.phase!=='live')return;const w=WP[m.w|0];if(!w||!Array.isArray(m.o)||!Array.isArray(m.ds))return;
@@ -165,11 +237,20 @@ function fire(r,p,m){
     let wall=null;for(let t=s0;t<best;t+=.5){const x=o[0]+d[0]*t,y=o[1]+d[1]*t,z=o[2]+d[2]*t;if(y<0||y>2.2)continue;
       for(const g of r.walls)if(x>g.cx-g.w/2&&x<g.cx+g.w/2&&z>g.cz-g.d/2&&z<g.cz+g.d/2){wall=g;break;}if(wall){best=t;hit=null;break;}}
     if(wall){wall.hp-=w.dmg;if(wall.hp<=0){const ow=r.players.get(wall.own);if(ow)ow.gl=ow.gl.filter(i=>i!==wall.id);rmWall(r,wall.id);}}
-    else if(hit){const dm=Math.round(w.dmg*(head?1.6:1));hit.hp-=dm;p.conn&&p.conn.send({t:'hit',id:hit.id,dmg:dm,hs:head?1:0});hit.conn&&hit.conn.send({t:'you',hp:Math.max(0,hit.hp)});
+    else if(hit){const raw=Math.round(w.dmg*(head?1.6:1)),arm=Math.min(hit.armor||0,raw*.5),dm=Math.round(raw-arm);hit.armor=(hit.armor||0)-arm;hit.hp-=dm;p.conn&&p.conn.send({t:'hit',id:hit.id,dmg:dm,hs:head?1:0});hit.conn&&hit.conn.send({t:'you',hp:Math.max(0,hit.hp),armor:hit.armor||0});
       if(hit.hp<=0){hit.alive=false;hit.d++;p.k++;p.wk=p.wk||{};p.wk[m.w|0]=(p.wk[m.w|0]||0)+1;bc(r,{t:'kill',a:p.id,v:hit.id,w:m.w|0});roster(r);}}}}
-function startRound(r){r.round++;r.phase='live';for(const g of r.walls);r.walls=[];for(const q of r.players.values())q.gl=[];bc(r,{t:'gloo_clear'});
-  for(const q of r.players.values()){q.alive=true;q.dc&&0;const s=spawn(r,q);q.conn&&q.conn.send(s);}
-  bc(r,{t:'round',phase:'live',msg:r.mode==='cs'?'Round '+r.round+' - FIGHT!':'Match started - last survivor wins!',scores:r.scores,round:r.round});roster(r);}
+function startRound(r){
+  if(r.mode==='br'){
+    r.phase='plane';r.t=Date.now()+4500;
+    bc(r,{t:'plane_start',seconds:4.5,round:r.round+1,from:{x:-92,z:-24},to:{x:92,z:24}});
+    return;
+  }
+  beginLiveRound(r);
+}
+function beginLiveRound(r){r.round++;r.phase='live';for(const g of r.walls);r.walls=[];for(const q of r.players.values())q.gl=[];bc(r,{t:'gloo_clear'});
+  if(r.mode==='br'){fillBattleBots(r);makeLoot(r);}
+  for(const q of r.players.values()){q.alive=true;q.hp=100;q.armor=q.armor||0;q.meds=q.isBot?0:2;const sp=spawn(r,q);q.conn&&q.conn.send(sp);q.conn&&q.conn.send({t:'inventory',meds:q.meds,armor:q.armor||0});}
+  bc(r,{t:'round',phase:'live',msg:r.mode==='cs'?'Round '+r.round+' - FIGHT!':'50-player BR drop started — 1 real player plus bots fill empty slots!',scores:r.scores,round:r.round});roster(r);}
 function checkEnd(r){const al=[...r.players.values()].filter(q=>q.alive),teams=new Set(al.map(q=>q.team));if(teams.size>1)return;
   const win=[...teams][0];
   if(r.mode==='cs'){if(win)r.scores[win]++;if(r.scores.A>=CS_WIN||r.scores.B>=CS_WIN)return over(r,win);
@@ -178,20 +259,23 @@ function checkEnd(r){const al=[...r.players.values()].filter(q=>q.alive),teams=n
 function over(r,win){r.phase='over';r.t=Date.now()+10000;
   const board=[...r.players.values()].map(q=>({name:q.name,k:q.k,d:q.d,team:q.team})).sort((a,b)=>b.k-a.k);
   const wn=r.mode==='cs'?'Team '+win:(String(win)[0]==='S'?'Squad: '+[...r.players.values()].filter(q=>q.team===win).map(q=>q.name).join(', '):(r.players.get(+win)||{}).name||'Nobody');
-  for(const q of r.players.values()){const u=byUid(q.uid);if(!u)continue;const won=q.team===win,gain=20+q.k*25+(won?100:0);
-    u.xp=(u.xp||0)+gain;u.stats=u.stats||{matches:0,wins:0,kills:0};u.stats.matches++;u.stats.kills+=q.k;if(won)u.stats.wins++;
+  for(const q of r.players.values()){if(q.isBot)continue;const u=byUid(q.uid);if(!u)continue;const won=q.team===win,gain=20+q.k*25+(won?100:0),rpGain=(won?30:8)+q.k*5;
+    u.xp=(u.xp||0)+gain;u.rp=(u.rp||0)+rpGain;u.stats=u.stats||{matches:0,wins:0,kills:0};u.stats.matches++;u.stats.kills+=q.k;if(won)u.stats.wins++;
     u.stats.wk=u.stats.wk||{};for(const w of Object.keys(q.wk||{}))u.stats.wk[w]=(u.stats.wk[w]||0)+q.wk[w];
     (u.hist=u.hist||[]).unshift({t:Date.now(),mode:r.mode,won,k:q.k,d:q.d,xp:gain,sq:!!q.sq});if(u.hist.length>20)u.hist.length=20;
-    q.conn&&q.conn.send({t:'over',winner:wn,won,board,xp:gain,total:u.xp});}
+    q.conn&&q.conn.send({t:'over',winner:wn,won,board,xp:gain,total:u.xp,rpGain,rp:u.rp,rank:rankFor(u.rp)});}
   const by={};for(const q of r.players.values())if(q.team&&(r.mode==='cs'||q.sq))(by[q.team]=by[q.team]||[]).push(q.uid);for(const k of Object.keys(by))if(by[k].length>1)social.recent(by[k]);save();}
 function tickRoom(r){const n=Date.now();
   for(const q of [...r.players.values()])if(!q.conn&&n-q.dc>30000){r.players.delete(q.id);byUidP.delete(q.uid);roster(r);social.presence(q.uid);}
-  const act=[...r.players.values()].filter(q=>q.conn).length,M=MODES[r.mode];
+  const act=[...r.players.values()].filter(q=>q.conn&&!q.isBot).length,M=MODES[r.mode];
+   if(r.mode==='br'&&r.phase==='live'&&act>0){const before=r.players.size;fillBattleBots(r);if(r.players.size!==before)roster(r);}
+   if(r.mode==='br'&&act===0){for(const q of [...r.players.values()])if(q.isBot)r.players.delete(q.id);if(r.phase==='live')r.phase='wait';}
   if(r.phase==='wait'){if(enough(r,M)){r.phase='count';r.t=n+6000;}else if(n-r.st>2000){r.st=n;bc(r,{t:'status',msg:act>=M.min?'Waiting for an opposing team...':'Waiting for real players: '+act+'/'+M.min}); }}
   else if(r.phase==='count'){if(!enough(r,M))r.phase='wait';else if(n>=r.t)startRound(r);else if(n-r.st>900){r.st=n;bc(r,{t:'status',msg:'Match starts in '+Math.ceil((r.t-n)/1000)+'s'});}}
+  else if(r.phase==='plane'){if(n>=r.t)beginLiveRound(r);}
   else if(r.phase==='between'){if(n>=r.t)startRound(r);}
   else if(r.phase==='over'){if(n>=r.t){r.scores={A:0,B:0};r.round=0;r.phase='wait';for(const q of r.players.values()){q.k=q.d=0;q.alive=true;q.conn&&q.conn.send(spawn(r,q));}bc(r,{t:'round',phase:'wait',msg:'New match soon',scores:r.scores});roster(r);}}
-  else if(r.phase==='live')checkEnd(r);
+  else if(r.phase==='live'){tickBots(r,n);checkEnd(r);}
   bc(r,{t:'state',ph:r.phase,p:[...r.players.values()].map(q=>[q.id,+q.x.toFixed(2),+q.y.toFixed(2),+q.z.toFixed(2),+(+q.h).toFixed(2),Math.max(0,q.hp)|0,q.alive?1:0])});}
 setInterval(()=>{for(let i=rooms.length-1;i>=0;i--){const r=rooms[i];if(!r.players.size){rooms.splice(i,1);continue;}tickRoom(r);}},100);
 function onClose(c){if(c.social)return social.onClose(c);const p=c.p;if(!p||p.conn!==c)return;p.conn=null;p.dc=Date.now();social.presence(p.uid);}

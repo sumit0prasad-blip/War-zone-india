@@ -68,9 +68,11 @@ module.exports = function createSocial(ctx) {
   }
 
   /* ---------- profile ---------- */
+  const RANKS=[['Bronze I',0],['Bronze II',100],['Bronze III',200],['Silver I',300],['Silver II',450],['Silver III',600],['Gold I',800],['Gold II',1000],['Gold III',1250],['Platinum I',1500],['Platinum II',1800],['Platinum III',2150],['Diamond I',2500],['Diamond II',2900],['Diamond III',3350],['Heroic',3800],['Master',4500]];
+  function rankInfo(rp){rp=Math.max(0,+rp||0);let i=0;for(let n=0;n<RANKS.length;n++)if(rp>=RANKS[n][1])i=n;const next=RANKS[i+1]?RANKS[i+1][1]:RANKS[i][1]+500;return {rank:RANKS[i][0],rp,nextRp:next,rankPct:Math.min(100,Math.round((rp-RANKS[i][1])/Math.max(1,next-RANKS[i][1])*100))};}
   function fullProfile(u) {
-    const st = u.stats || {};
-    return { uid: u.uid, username: u.username, ch: u.ch || 0, xp: u.xp || 0, level: lvlOf(u.xp), levelPct: lvlPct(u.xp), created: u.created || 0,
+    const st = u.stats || {}, rank=rankInfo(u.rp);
+    return { uid: u.uid, username: u.username, ch: u.ch || 0, xp: u.xp || 0, level: lvlOf(u.xp), levelPct: lvlPct(u.xp), rank:rank.rank, rp:rank.rp, rankPct:rank.rankPct, nextRp:rank.nextRp, created: u.created || 0,
       matches: st.matches || 0, wins: st.wins || 0, kills: st.kills || 0, history: (u.hist || []).slice(0, 20), badges: badges(u), favWeapon: favWeapon(u),
       friends: (S.friends[u.uid] || []).length, privacy: priv(u), country: 'IN' };
   }
@@ -142,19 +144,16 @@ module.exports = function createSocial(ctx) {
   /* ---------- teams ---------- */
   function resetReady(team) { team.ready = {}; team.q = null; }
   function makeTeamCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = '';
-    do {
-      code = '';
-      for (let i = 0; i < 6; i++) code += chars[crypto.randomInt(chars.length)];
-    } while (Object.values(S.teams).some(t => t && t.code === code));
+    const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code='';
+    do { code=''; for(let i=0;i<6;i++) code+=chars[crypto.randomInt(chars.length)]; }
+    while(Object.values(S.teams).some(t=>t&&t.code===code));
     return code;
   }
   function teamView(team) {
-    if (team && !team.code) { team.code = makeTeamCode(); save(); }
     if (!team) return null;
     const left = team.q ? Math.max(0, team.q.exp - now()) : 0;
-    return { id: team.id, code: team.code, leader: team.leader, mode: team.mode, open: !!team.open, max: MAXTEAM, queue: team.q && left > 0 ? { mode: team.q.mode, left } : null,
+    return { id: team.id, code: team.code || '', leader: team.leader, mode: team.mode, open: !!team.open, max: MAXTEAM, queue: team.q && left > 0 ? { mode: team.q.mode, left } : null,
       members: team.members.map(id => { const m = byUid(id); return { uid: id, username: m ? m.username : '?', level: m ? lvlOf(m.xp) : 1, ch: m ? m.ch || 0 : 0, status: status(id), ready: id === team.leader || !!team.ready[id], leader: id === team.leader }; }),
       chat: (teamChat.get(team.id) || []).slice(-30) };
   }
@@ -226,16 +225,15 @@ module.exports = function createSocial(ctx) {
   }
   function cancelQueue(me) { const t = leaderOf(me); resetReady(t); sync(t.members, 'team'); save(); return { ok: true }; }
   function joinByCode(me, rawCode) {
-    const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (!/^[A-Z0-9]{6}$/.test(code)) throw new Err('Enter a valid 6-character team code');
-    const team = Object.values(S.teams).find(t => t && t.code === code);
-    if (!team) throw new Err('Team code not found');
-    if (team.members.includes(me.uid)) return { ok: true };
-    if (team.members.length >= MAXTEAM) throw new Err('That team is full');
-    if (queued(team)) throw new Err('That team is already matchmaking');
-    leaveSoloTeam(me);
-    addMember(team, me.uid);
-    return { ok: true, message: 'Joined squad successfully' };
+    const code=String(rawCode||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(!/^[A-Z0-9]{6}$/.test(code)) throw new Err('Enter a valid 6-character team code');
+    const team=Object.values(S.teams).find(t=>t&&t.code===code);
+    if(!team) throw new Err('Team code not found');
+    if(team.members.includes(me.uid)) return {ok:true};
+    if(team.members.length>=MAXTEAM) throw new Err('That team is full');
+    if(queued(team)) throw new Err('That team is already matchmaking');
+    leaveSoloTeam(me);addMember(team,me.uid);
+    return {ok:true,message:'Joined squad successfully'};
   }
   function joinFriend(me, uid) {
     if (!isFriend(me.uid, uid)) throw new Err('You can only join a friend');
