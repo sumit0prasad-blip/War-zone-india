@@ -1,1 +1,15 @@
-{"name":"war-zone-india","version":"1.0.0","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
+{
+ "name": "war-zone-india",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "start": "node server.js",
+  "test": "node test/run.js"
+ },
+ "engines": {
+  "node": ">=18"
+ },
+ "dependencies": {
+  "pg": "^8.23.1"
+ }
+}

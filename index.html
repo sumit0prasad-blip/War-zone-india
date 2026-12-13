@@ -79,6 +79,63 @@ input[type=password]{min-width:0;padding:10px;border-radius:10px;border:2px soli
 .fld{width:100%;box-sizing:border-box;margin:0 0 8px}
 #modes button{font-size:15px}
 </style>
+<style id="socCss">
+#start.lob{display:grid;grid-template-columns:minmax(150px,230px) 1fr minmax(170px,250px);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;align-items:start;justify-content:stretch;padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(8,16,32,.6),rgba(8,16,32,0) 30%,rgba(8,16,32,0) 60%,rgba(8,16,32,.8))}
+#lTop{grid-column:1/-1;grid-row:1;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-sizing:border-box;max-height:100%;overflow:auto;touch-action:pan-y}
+.lc h3{margin:0 0 4px;font:700 15px 'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron)}
+#lProf{display:flex;gap:10px;align-items:center;max-width:380px}
+#lAv{padding:0;border:0;background:none}
+.av{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;flex:0 0 auto}
+.pi{min-width:0}.nm{display:flex;gap:8px;align-items:center;font-size:19px}.nm b{color:var(--saffron);font-size:20px}
+.ud{font-size:15px;color:var(--muted)}.ud b{color:#fff;font-size:20px;letter-spacing:.08em}
+.ud button,.sb{padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--paper);font:700 14px 'Rajdhani',sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:2px 4px 2px 0}
+.ud button{padding:2px 8px;margin-left:8px;font-size:13px}
+.xl{display:flex;gap:8px;align-items:center;font-size:14px}.xl .lvl{flex:1;min-width:70px;margin:2px 0}
+.flag{display:inline-block;width:24px;height:16px;border-radius:2px;background:linear-gradient(#ff9933 0 33.3%,#fff 33.3% 66.6%,#138808 66.6%);position:relative;vertical-align:middle;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.flag::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border:1px solid #1a3a9a;border-radius:50%;box-sizing:border-box}
+#lIcons{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+#lIcons button,#lTools button{position:relative;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:rgba(12,18,30,.75);color:var(--paper);font:700 15px 'Rajdhani',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.bdg{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#e53935;color:#fff;font:700 12px/18px 'Rajdhani',sans-serif;text-align:center;font-style:normal}
+#lFr{grid-column:1;grid-row:2;align-self:start}#lTm{grid-column:3;grid-row:2;align-self:start}
+#lBot{grid-column:1/-1;grid-row:3}
+#lTools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+#lGo{display:flex;gap:8px;justify-content:center;align-items:stretch;max-width:640px;margin:0 auto}
+#lGo .go,#lGo .b2{width:auto;flex:1;padding:9px 6px;font-size:20px;line-height:1.05}
+#lGo #gBR{flex:1.6}#lGo #gCS{background:var(--green);color:#fff}#lGo .go small{display:block;font-size:12px;letter-spacing:.1em}
+#lBot .note{text-align:center;margin:4px 0 0}
+.fr{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:16px}.fr .nm2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm2 small{display:block;font-size:11px;color:var(--muted);font-weight:500}.nm2.empty{color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7a8499;flex:0 0 auto}.dot.online{background:#35d46a}.dot.inmatch{background:#ff9933}
+.rdy{color:#35d46a;font-style:normal;font-weight:700;font-size:13px}
+.sb.sm{padding:2px 8px;font-size:13px;margin:0}.sb.on{background:var(--green);border-color:#fff;color:#fff}.sb.go2{background:var(--saffron);color:#1a1206;border-color:#fff}.sb.bad{border-color:#ff7b7b}
+@media (max-aspect-ratio:1/1),(max-width:640px){#start.lob{grid-template-columns:1fr}#lFr,#lTm{display:none}#lTop{flex-direction:column}#lIcons{justify-content:flex-start}}
+.hubp{width:min(760px,100%);height:min(100%,560px);display:flex;flex-direction:column;padding:10px 12px;overflow:hidden}
+.hh{display:flex;justify-content:space-between;align-items:center}.hh h2{margin:0}.hh .b2{padding:6px 14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:6px 0}.tabs button{flex:0 0 auto;padding:6px 12px;border-radius:8px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--paper);font:700 15px 'Rajdhani',sans-serif;text-transform:uppercase}.tabs button.on{background:var(--green);border-color:#fff}
+#hBody{flex:1;overflow:auto;min-height:0;touch-action:pan-y}
+#hBody h3,.panel h3{margin:10px 0 4px;font:700 15px 'Rajdhani',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron)}
+.sortbar{display:flex;gap:4px;align-items:center;margin-bottom:6px}.sortbar .note{margin:0}
+.fr2,.pc,.hi{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);margin:0 0 6px;padding:6px 8px}.fr2.open{border-color:var(--saffron)}
+.frt{display:flex;align-items:center;gap:8px}.frn{flex:1;min-width:0;font-size:17px}.frn b{color:#fff}.frn small,.hi small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.stt{font-size:13px;color:var(--muted)}.stt.online{color:#35d46a}.stt.inmatch{color:#ff9933}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}.acts .note{margin:0}
+.rsel{padding:5px;border-radius:8px;background:#111a2b;color:#fff;border:2px solid var(--line);font:700 14px 'Rajdhani',sans-serif}
+.cin{display:flex;gap:6px;margin:6px 0}.cin input{flex:1}
+.cbox{height:150px;overflow:auto;background:rgba(0,0,0,.3);border-radius:8px;padding:6px 8px;font-size:15px;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+.cl{margin:2px 0;word-break:break-word}.cl b{color:var(--saffron)}.cl.me b{color:#7dffa0}.cl.sys{color:var(--muted);font-style:italic}
+.chh{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.chip{padding:2px 9px;border-radius:999px;background:rgba(255,153,51,.25);border:1px solid var(--saffron);font-size:13px}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:8px 0}.st{text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px;background:rgba(255,255,255,.05)}.st b{display:block;font-size:20px;color:var(--saffron)}.st small{color:var(--muted);font-size:12px}
+.ptop{display:flex;gap:10px;align-items:center;margin:6px 0}.ptop b{font-size:20px;color:var(--saffron);margin-right:8px}.ptop small{display:block;color:var(--muted)}
+.hi{display:flex;flex-direction:column}.hi.w{border-color:#35d46a}.hi b{font-size:16px}.hi span{font-size:15px}
+#invb{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94%;padding:6px 12px;border-radius:12px;background:rgba(12,18,30,.95);border:2px solid var(--saffron);font-size:16px}
+#invb b{color:var(--saffron)}
+.wheel{position:relative;width:min(250px,66vw);height:min(250px,66vw);margin:8px auto}
+.wheel button{position:absolute;width:44%;height:44%;border-radius:50%;border:3px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:700 15px 'Rajdhani',sans-serif;text-transform:uppercase}
+.wheel button:nth-child(1){left:28%;top:0}.wheel button:nth-child(2){right:0;top:28%}.wheel button:nth-child(3){left:28%;bottom:0}.wheel button:nth-child(4){left:0;top:28%}
+#mail,#inv,#wpn{background:linear-gradient(90deg,rgba(8,16,32,.85),rgba(8,16,32,.1) 80%)}
+</style>
+
 
 <div id="game">
   <canvas id="c"></canvas>
@@ -92,7 +149,7 @@ input[type=password]{min-width:0;padding:10px;border-radius:10px;border:2px soli
     <button id="jump" class="btn" type="button">JUMP</button>
     <button id="crouch" class="btn" type="button">CROUCH</button>
   </div>
-  <div id="toast"></div>
+  <div id="invb" hidden></div><div id="toast"></div>
   <div id="auth" class="screen"><div class="panel" style="width:min(420px,100%)">
     <h1 style="font-size:clamp(22px,5vw,34px)">WAR ZONE INDIA</h1><div class="bar"></div>
     <div id="aForm">
@@ -109,24 +166,39 @@ input[type=password]{min-width:0;padding:10px;border-radius:10px;border:2px soli
       <p class="note">This code is the only way to reset your password. It is shown once. Write it down or take a screenshot.</p>
       <button id="aSaved" class="go" type="button">I saved it</button></div>
   </div></div>
-  <div id="start" class="screen side" hidden>
-    <div class="panel">
-      <h1>WAR ZONE INDIA</h1><div class="bar"></div>
-      <div class="who"><b id="mName"></b><span id="mRank" class="rk"></span><span id="mLvl"></span><span id="mCoins"></span></div>
-      <div class="note" id="mUid" style="margin:0 0 6px"></div>
-      <div class="row" id="modes"><button type="button" data-mode="br">BR</button><button type="button" data-mode="cs">CS</button><button type="button" data-mode="pr" class="on">Practice vs BOTs</button></div>
-      <button id="play" class="go" type="button">Start</button>
-      <div class="grid g3">
-        <button type="button" data-go="chars">Heroes</button><button type="button" data-go="emotes">Emotes</button><button type="button" data-go="profile">Profile</button>
-        <button type="button" data-soon="Inventory|Stage 4">Inventory</button><button type="button" data-soon="Weapon collection|Stage 4">Weapons</button><button type="button" data-soon="Friends|Stage 6">Friends</button>
-        <button type="button" data-soon="Missions|Stage 7">Missions</button><button type="button" data-go="rewards">Rewards</button><button type="button" data-soon="Store|Stage 7">Store</button>
-        <button type="button" data-go="settings">Settings</button><button type="button" id="logout">Logout</button>
+  <div id="start" class="screen lob" hidden>
+    <div id="lTop">
+      <div id="lProf" class="lc">
+        <button id="lAv" type="button" data-go="profile" aria-label="Open profile"></button>
+        <div class="pi">
+          <div class="nm"><b id="mName"></b><span class="flag" title="India"></span></div>
+          <div class="ud">UID <b id="mUid"></b><button id="lCopy" type="button">Copy UID</button></div>
+          <div class="xl"><span id="mLvl"></span><div class="lvl"><i id="lBar"></i></div><span id="lXp"></span></div>
+        </div>
       </div>
+      <div id="lIcons">
+        <button type="button" id="bMail" data-go="mail">Mailbox<i id="bMailN" class="bdg" hidden></i></button>
+        <button type="button" id="bFr">Friends<i id="bFrN" class="bdg" hidden></i></button>
+        <button type="button" id="bTm">Team</button>
+        <button type="button" id="bInv">Invite</button>
+        <button type="button" id="bSrch">UID Search</button>
+        <button type="button" data-go="settings">Settings</button>
+      </div>
+    </div>
+    <div id="lFr" class="lc"><h3 id="lFrH">Online friends</h3><div id="lFrList"></div><button type="button" id="lFrAll" class="sb sm">All friends</button></div>
+    <div id="lTm" class="lc"><h3 id="lTmH">Team</h3><div id="lTmList"></div><div id="lTmBtns" class="acts"></div><button type="button" id="lTmMore" class="sb sm">Manage team</button></div>
+    <div id="lBot">
+      <div id="lTools">
+        <button type="button" data-go="chars">Heroes</button><button type="button" data-go="inv">Inventory</button><button type="button" data-go="wpn">Weapons</button>
+        <button type="button" data-go="emotes">Emotes</button><button type="button" data-go="profile">Profile</button><button type="button" data-go="rewards">Rewards</button><button type="button" id="logout">Logout</button>
+      </div>
+      <div id="lGo"><button id="gBR" class="go" type="button">Start<small>Battle Royale</small></button><button id="gCS" class="go" type="button">Clash Squad<small>4 vs 4</small></button><button id="gPR" class="b2" type="button">Practice<br>offline</button></div>
       <p class="note" id="mNote"></p>
     </div>
+    <button id="play" type="button" hidden aria-hidden="true"></button>
   </div>
   <div id="emotes" class="screen side" hidden>
-    <div class="panel"><h2>Emotes</h2><div class="grid"><button type="button" data-emo="namaste">Namaste</button><button type="button" data-emo="wave">Wave</button><button type="button" data-emo="dance">Dance</button><button type="button" data-emo="flex">Flex</button></div>
+    <div class="panel"><h2>Emotes</h2><div class="wheel"><button type="button" data-emo="namaste">Namaste</button><button type="button" data-emo="wave">Wave</button><button type="button" data-emo="dance">Dance</button><button type="button" data-emo="flex">Flex</button></div>
       <p class="note">Emotes play on your lobby hero. They are not usable in matches yet.</p><button class="go" type="button" data-go="start">Back</button></div>
   </div>
   <div id="chars" class="screen side" hidden>
@@ -138,8 +210,8 @@ input[type=password]{min-width:0;padding:10px;border-radius:10px;border:2px soli
   <div id="profile" class="screen side" hidden>
     <div class="panel"><h2>Profile</h2>
       <div class="row"><input id="pName" type="text" maxlength="16" autocomplete="off"><button id="pSave" type="button">Save</button></div>
-      <div class="row"><b id="pUid" class="uid"></b><button id="pCopy" type="button">Copy ID</button></div>
-      <p id="pStats" class="sub"></p><div class="lvl"><i id="pBar"></i></div>
+      <div class="row"><b id="pUid" class="uid"></b><button id="pCopy" type="button">Copy UID</button></div>
+      <p id="pStats" class="sub"></p><div class="lvl"><i id="pBar"></i></div><div id="pExtra"></div>
       <p class="note" id="pNote"></p>
       <button class="go" type="button" data-go="start">Back</button></div>
   </div>
@@ -152,6 +224,15 @@ input[type=password]{min-width:0;padding:10px;border-radius:10px;border:2px soli
   <div id="soon" class="screen side" hidden>
     <div class="panel"><h2 id="sTitle"></h2><p class="sub" id="sText"></p><button class="go" type="button" data-go="start">Back</button></div>
   </div>
+  <div id="hub" class="screen" hidden><div class="panel hubp">
+    <div class="hh"><h2>Social</h2><button class="b2" type="button" data-go="start">Close</button></div>
+    <div class="tabs"><button type="button" data-ht="friends">Friends</button><button type="button" data-ht="requests">Requests<i id="hReqN" class="bdg" hidden></i></button><button type="button" data-ht="team">Team</button><button type="button" data-ht="search">Search</button><button type="button" data-ht="recent">Recent</button><button type="button" data-ht="blocked">Blocked</button></div>
+    <div id="hBody"></div>
+  </div></div>
+  <div id="mail" class="screen side" hidden><div class="panel"><h2>Mailbox</h2><div id="mBody"></div>
+    <div class="row"><button id="mRead" type="button">Mark all read</button><button id="mClear" type="button">Clear</button></div><button class="go" type="button" data-go="start">Back</button></div></div>
+  <div id="inv" class="screen side" hidden><div class="panel"><h2>Inventory</h2><div id="iBody"></div><button class="go" type="button" data-go="start">Back</button></div></div>
+  <div id="wpn" class="screen side" hidden><div class="panel"><h2>Weapon collection</h2><div id="wBody"></div><button class="go" type="button" data-go="start">Back</button></div></div>
   <div id="settings" class="screen" hidden>
     <div class="panel">
       <h2>Graphics</h2>
@@ -712,7 +793,7 @@ function updateCamera(dt){
   }
   distCur+=(allowed-distCur)*Math.min(1,dt*(allowed<distCur?25:4));
   camera.position.set(pivot.x+dir.x*distCur,pivot.y+dir.y*distCur,pivot.z+dir.z*distCur);
-  ls+=((started?0:1.25)-ls)*Math.min(1,dt*4);camera.lookAt(pivot.x-Math.cos(camYaw)*ls,pivot.y+0.15,pivot.z+Math.sin(camYaw)*ls);
+  ls+=((started?0:(window.__lsT==null?1.25:window.__lsT))-ls)*Math.min(1,dt*4);camera.lookAt(pivot.x-Math.cos(camYaw)*ls,pivot.y+0.15,pivot.z+Math.sin(camYaw)*ls);
   var tf=(sprintOn||keys.ShiftLeft)&&amt>0.5?68:60;fov+=(tf-fov)*Math.min(1,dt*5);
   if(Math.abs(camera.fov-fov)>0.05){camera.fov=fov;camera.updateProjectionMatrix();}
   sun.position.set(pos.x+38,pos.y+60,pos.z+26);sun.target.position.set(pos.x,pos.y,pos.z);
@@ -756,13 +837,15 @@ $('vol').addEventListener('input',function(){vol=parseFloat(this.value);store.se
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button'))beep(520,0.06,'square',0.08);},true);
 
 /* ---------- menu, characters, profile, rewards ---------- */
-var SCR=['auth','start','chars','profile','rewards','soon','settings','emotes'],pv='idle',pvRun=false,spin=0,lastJ=0,stepSg=false,saveT=0,crouchOn=false;
+var SCR=['auth','start','chars','profile','rewards','soon','settings','emotes','hub','mail','inv','wpn'],pv='idle',pvRun=false,spin=0,lastJ=0,stepSg=false,saveT=0,crouchOn=false;
 function lvl(){return Math.floor(Math.sqrt(P.xp/40))+1;}
 function lvlPct(){var l=lvl()-1,a=l*l*40,b=(l+1)*(l+1)*40;return Math.max(0,Math.min(100,Math.round((P.xp-a)/(b-a)*100)));}
 function hex(c){return '#'+('000000'+c.toString(16)).slice(-6);}
 function show(id){SCR.forEach(function(s){$(s).hidden=s!==id;});$('game').classList.toggle('menu',!started);
   if(id==='start')fillLobby();
-  if(id==='profile')fillProfile();if(id==='rewards')fillRewards();if(id==='chars')drawChars();}
+  if(id==='profile')fillProfile();if(id==='rewards')fillRewards();if(id==='chars')drawChars();
+  window.__lsT=id==='start'?0:1.25;if(!started)camDist=id==='start'?5.4:4.2;
+  if(id==='start')socRefresh(true);if(id==='hub')hubOpened();if(id==='mail'){mailRender();socRefresh(true);}if(id==='inv')invOpen();if(id==='wpn')wpnOpen();if(id==='profile')profFill();}
 function go(id){if(id==='settings'){$('resume').textContent='Back';$('toMenu').hidden=true;}
   if(id!=='chars'){pv='idle';document.querySelectorAll('[data-pv]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pv')==='idle');});}
   show(id);}
@@ -869,13 +952,7 @@ function bootAuth(){
 }
 $('logout').addEventListener('click',function(){
   if(TOKEN)api('/logout',{}).catch(function(){});TOKEN='';store.set('wzi.token','');acct=null;saveP();switchAccount();$('aUser').value='';go('auth');});
-function fillLobby(){
-  $('mName').textContent=P.name;$('mUid').textContent=(acct?'UID: ':'Guest ID (offline): ')+P.uid;
-  $('mRank').textContent=acct?'BRONZE I':'UNRANKED';$('mLvl').textContent='Lv '+lvl();$('mCoins').textContent=P.coins+' coins';
-  $('mNote').textContent=mode==='pr'?'Practice = offline vs 6 BOTs. BR / CS = ONLINE with real players only (needs the server link). Keys: R reload, E pick, H med, G gloo, 1-5 weapons.':'BR and CS are online matches with real players only. You must be logged in on the server link.';
-}
-document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');
-  document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('on',x===b);});fillLobby();});});
+var fillLobby=function(){};/* replaced by the social module below */
 $('play').addEventListener('click',function(){
   if(mode==='pr'){enterGame();return;}
   $('sTitle').textContent=mode==='br'?'Battle Royale':'Clash Squad 4v4';
@@ -1027,7 +1104,7 @@ var _up=update;update=function(dt){_up(dt);if(online&&started)remUpd(dt);if(!sta
  rb.style.opacity=rel>0?.5:1;gUpd(dt);botUpd(dt);if(online)netUpd(dt);};
 var _dm=drawMini;drawMini=function(a,b,c){_dm(a,b,c);if(!live&&!online)return;mctx.fillStyle='#ffc43d';loots.forEach(function(l){mctx.fillRect((l.x+82)*MS-2,(l.z+82)*MS-2,4,4);});
  mctx.fillStyle='#ff2d2d';bots.forEach(function(q){if(q.hp>0){mctx.beginPath();mctx.arc((q.x+82)*MS,(q.z+82)*MS,4,0,7);mctx.fill();}});
- Object.keys(remotes).forEach(function(k){var q=remotes[k];if(q.al){mctx.fillStyle=(q.team===myTeam&&netMode==='cs')?'#35ff7a':'#ff2d2d';mctx.beginPath();mctx.arc((q.g.position.x+82)*MS,(q.g.position.z+82)*MS,4,0,7);mctx.fill();}});};
+ Object.keys(remotes).forEach(function(k){var q=remotes[k];if(q.al){mctx.fillStyle=(q.team===myTeam)?'#35ff7a':'#ff2d2d';mctx.beginPath();mctx.arc((q.g.position.x+82)*MS,(q.g.position.z+82)*MS,4,0,7);mctx.fill();}});};
 
 /* ===== online multiplayer client (real players, server-authoritative) ===== */
 var myTeam='';
@@ -1035,7 +1112,7 @@ E('div','net','zi');var nst=document.createElement('style');nst.textContent='#ne
 function netSay(t){var n=$('net');n.textContent=t||'';n.style.display=t?'':'none';}
 function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));}
 function mkRemote(r){var g=new THREE.Group();function p(geo,c,x,y,z){var m=new THREE.Mesh(geo,M(c));m.position.set(x,y,z);m.castShadow=true;g.add(m);}
- var col=netMode==='cs'?(r.team===myTeam?0x2f7fe0:0xe0782f):0xb23a2a;
+ var col=r.team===myTeam?0x2f7fe0:(netMode==='cs'?0xe0782f:0xb23a2a);
  p(new THREE.BoxGeometry(.6,.8,.38),col,0,1.3,0);p(new THREE.BoxGeometry(.5,.8,.3),0x2a2a2a,0,.5,0);p(new THREE.SphereGeometry(.23,10,8),CHARS[r.ch|0].skin,0,1.9,0);p(new THREE.BoxGeometry(.4,.1,.5),0x1a1a1a,.35,1.3,.35);
  scene.add(g);var tg=E('div',null,'zi tg','<span></span><i></i>');tg.firstChild.textContent=r.name;
  return{g:g,tg:tg,name:r.name,team:r.team,tx:0,tz:0,ty:FLOOR,th:0,hp:100,al:true,init:false};}
@@ -1046,7 +1123,7 @@ function remUpd(dt){Object.keys(remotes).forEach(function(k){var q=remotes[k],g=
  g.rotation.x=q.al?0:1.5;g.visible=q.al||g.rotation.x<1.45;
  var pp=proj(g.position.x,g.position.y+2.5,g.position.z),d=Math.hypot(g.position.x-pos.x,g.position.z-pos.z);
  q.tg.hidden=!(q.al&&pp.v&&d<80);q.tg.style.left=pp.x+'px';q.tg.style.top=pp.y+'px';q.tg.lastChild.style.width=Math.max(0,q.hp*.44)+'px';
- q.tg.firstChild.style.color=(netMode==='cs'&&q.team===myTeam)?'#7dffa0':'#fff';});}
+ q.tg.firstChild.style.color=(q.team===myTeam)?'#7dffa0':'#fff';});}
 function netUpd(dt){lastPos+=dt;if(lastPos>=.08&&live){lastPos=0;send({t:'pos',x:+pos.x.toFixed(2),y:+pos.y.toFixed(2),z:+pos.z.toFixed(2),h:+heading.toFixed(2)});}}
 function goOnline(m){if(ws)return;netMode=m;online=true;leaving=false;retry=0;netSay('Connecting to server...');connect(true);}
 function connect(first){var url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?token='+encodeURIComponent(TOKEN),opened=false;
@@ -1088,6 +1165,311 @@ $('play').addEventListener('click',function(e){if(mode!=='br'&&mode!=='cs')retur
 function closeNet(){leaving=true;online=false;if(ws){try{ws.close();}catch(x){}ws=null;}netSay('');remotes&&Object.keys(remotes).forEach(rmRemote);wallIds={};}
 window.__wzi=window.__wzi||{};window.__wzi.combat={get remotes(){return remotes;},get gloos(){return gloos;},get hp(){return hp;},aimAt:function(x,z){var dx=x-pos.x,dz=z-pos.z;camYaw=Math.atan2(-dx,-dz);camPitch=0.05;},WS:WS,get bots(){return bots;},get live(){return live;},start:startMatch};
 })();
+
+/* ==== SOCIAL-CLIENT-BEGIN ==== */
+/* Friends, teams, invitations, chat, profile. EVERYTHING shown here comes from the server (HTTP + realtime WebSocket).
+   This code never decides who a player is: the server reads the login token. Text from other players is only ever
+   put on screen with textContent (never innerHTML), so names and chat cannot inject code. */
+var soc=null,sws=null,swsRetry=0,swsT=0,pingI=0,socFetchT=0,hubTab='friends',chatWith=null,chatMsgs=[],sortBy='status',srch={q:'',res:null,msg:''},openRow='',reportFor='',unread={},hubDirty=false;
+var SMODE={br:'Battle Royale',cs:'Clash Squad'},STAT={online:'Online',inmatch:'In match',offline:'Offline'};
+function el(tag,cls,txt,par){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!==null)e.textContent=String(txt);if(par)par.appendChild(e);return e;}
+function sbtn(txt,cls,fn,par){var b=el('button','sb'+(cls?' '+cls:''),txt,par);b.type='button';b.addEventListener('click',function(ev){ev.stopPropagation();fn(b);});return b;}
+function sconfirm(txt,cls,fn,par){var b=sbtn(txt,cls,function(){if(b.getAttribute('data-arm')){b.removeAttribute('data-arm');fn();return;}b.setAttribute('data-arm','1');b.textContent='Tap again';setTimeout(function(){b.removeAttribute('data-arm');b.textContent=txt;if(hubDirty&&hubVisible()&&!inputFocused()&&!$('hub').querySelector('[data-arm]')){hubDirty=false;hubRender();}},2500);},par);return b;}
+function avatar(ch,sz){var c=CHARS[ch|0]||CHARS[0],a=el('span','av');a.style.background='radial-gradient(circle at 50% 38%,'+hex(c.skin)+' 0 26%,'+hex(c.top)+' 27%)';if(sz){a.style.width=a.style.height=sz+'px';}return a;}
+function flag(par){return el('span','flag',null,par);}
+function dot(st,par){return el('span','dot '+st,null,par);}
+function loggedIn(){return !!(acct&&TOKEN);}
+function needLogin(){if(loggedIn())return false;toast('Log in with an account to use Friends, Teams and UID search');return true;}
+function fail(e){toast(e&&e.message==='NOSERVER'?'Cannot reach the server':(e&&e.message)||'Something went wrong');}
+function act(path,body,okMsg){return api(path,body||{}).then(function(j){var m=okMsg||j.message;if(m)toast(m);socRefresh(true);return j;}).catch(function(e){fail(e);});}
+function put(path,body){return api(path,body,'PUT').then(function(j){socRefresh(true);return j;}).catch(fail);}
+function byName(a,b){return a.username.toLowerCase()<b.username.toLowerCase()?-1:1;}
+function myTeamIds(){return soc&&soc.team?soc.team.members.map(function(m){return m.uid;}):[];}
+function canInvite(f){if(!soc||f.status!=='online')return false;var t=soc.team;if(!t)return true;return t.members.length<4&&!t.queue&&myTeamIds().indexOf(f.uid)<0;}
+function findFriend(uid){return soc&&soc.friends.filter(function(f){return f.uid===uid;})[0]||null;}
+function hubVisible(){return !$('hub').hidden;}
+function inputFocused(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('hub').contains(a));}
+
+/* ---------- realtime connection ---------- */
+function socStart(){if(!loggedIn()||sws)return;socOpen();socRefresh(true);}
+function socStop(){clearTimeout(swsT);clearInterval(pingI);var w=sws;sws=null;swsRetry=-1;if(w){try{w.close();}catch(e){}}soc=null;unread={};renderAll();}
+function socOpen(){
+  if(!loggedIn())return;swsRetry=Math.max(0,swsRetry);var w;
+  try{w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?ch=social&token='+encodeURIComponent(TOKEN));}catch(e){return;}
+  sws=w;
+  w.onopen=function(){swsRetry=0;clearInterval(pingI);pingI=setInterval(function(){if(sws===w&&w.readyState===1)w.send('{"t":"ping"}');},25000);socRefresh(true);};
+  w.onmessage=function(e){var m;try{m=JSON.parse(e.data);}catch(x){return;}onSoc(m);};
+  w.onclose=function(){if(sws!==w)return;sws=null;clearInterval(pingI);if(!loggedIn()||swsRetry<0)return;swsRetry++;swsT=setTimeout(socOpen,Math.min(10000,1000*swsRetry));};
+  w.onerror=function(){};
+}
+function onSoc(m){
+  if(m.t==='sync')socRefresh();
+  else if(m.t==='notif'){toast(m.n.text);beep(660,.08,'sine',.15);socRefresh();}
+  else if(m.t==='invite'){toast(m.invite.from.username+' invited you to a squad');beep(520,.12,'triangle',.2);socRefresh(true);}
+  else if(m.t==='chat')onChat(m);
+  else if(m.t==='mm_start')startFromTeam(m.mode);
+}
+function startFromTeam(m){if(!loggedIn()||(m!=='br'&&m!=='cs'))return;toast('Team matchmaking: '+SMODE[m]);if(started)toMenu();mode=m;$('play').click();}
+function socRefresh(now){
+  if(!loggedIn()){soc=null;renderAll();return;}
+  clearTimeout(socFetchT);
+  socFetchT=setTimeout(function(){api('/social/state').then(function(j){j._t=Date.now();soc=j;renderAll();}).catch(function(e){if(e&&e.status===401){toast('Session expired. Please log in again.');$('logout').click();}});},now?0:250);
+}
+function renderAll(){fillLobby();renderBadges();invBanner();if(hubVisible()){if(inputFocused()||$('hub').querySelector('[data-arm]'))hubDirty=true;else hubRender();}if(!$('mail').hidden)mailRender();}
+document.addEventListener('focusout',function(){if(hubDirty){hubDirty=false;setTimeout(function(){if(hubVisible()&&!inputFocused())hubRender();},60);}});
+function onChat(m){
+  if(m.scope==='team'){
+    if(soc&&soc.team)soc.team.chat=(soc.team.chat||[]).concat([m.msg]).slice(-30);
+    if(hubVisible()&&hubTab==='team'&&!chatWith&&$('tcBox'))cLine($('tcBox'),m.msg,acct&&m.msg.f===acct.uid,true);
+    else if(m.msg.f&&acct&&m.msg.f!==acct.uid)toast('Team - '+m.msg.n+': '+m.msg.txt);
+    return;}
+  var w=m.with;
+  if(hubVisible()&&chatWith&&chatWith.uid===w){chatAppend(m.msg);return;}
+  if(!m.mine){unread[w]=(unread[w]||0)+1;var f=findFriend(w);toast((f?f.username:'Friend')+': '+m.msg.txt);beep(700,.06,'sine',.12);renderBadges();}
+}
+
+/* ---------- badges, mailbox, invite banner ---------- */
+function setBdg(id,n){var e=$(id);e.hidden=!n;e.textContent=n>99?'99+':String(n||'');}
+function renderBadges(){
+  var dm=0;for(var k in unread)dm+=unread[k]||0;
+  setBdg('bMailN',soc?soc.unread+soc.invites.length:0);setBdg('bFrN',soc?soc.incoming.length+dm:0);setBdg('hReqN',soc?soc.incoming.length:0);
+}
+function invBanner(){
+  var b=$('invb'),i=null,left=0;
+  if(soc&&!started)soc.invites.forEach(function(x){var l=x.left-(Date.now()-soc._t);if(l>0&&!i){i=x;left=l;}});
+  if(!i){if(!b.hidden&&soc&&!started&&soc.invites.length)socRefresh(true);b.hidden=true;b.removeAttribute('data-iid');return;}
+  var txt=' invites you to a '+SMODE[i.mode]+' squad ('+Math.ceil(left/1000)+'s)';
+  if(!b.hidden&&b.getAttribute('data-iid')===String(i.id)){b.querySelector('span').textContent=txt;return;}
+  b.hidden=false;b.setAttribute('data-iid',String(i.id));b.textContent='';
+  el('b','',i.from.username,b);el('span','',txt,b);
+  sbtn('Accept','sm go2',function(){act('/invite/accept',{id:i.id});},b);sbtn('Decline','sm',function(){act('/invite/decline',{id:i.id});},b);
+}
+function mailRender(){
+  var b=$('mBody');b.textContent='';
+  if(!loggedIn()){el('p','note','Log in to use the mailbox.',b);return;}
+  if(!soc){el('p','note','Loading...',b);return;}
+  if(soc.invites.length){el('h3','','Invitations',b);soc.invites.forEach(function(i){var r=el('div','hi',null,b);el('b','',i.from.username,r);el('span','',SMODE[i.mode]+' squad invitation',r);var a=el('div','acts',null,r);
+    sbtn('Accept','go2',function(){act('/invite/accept',{id:i.id});},a);sbtn('Decline','',function(){act('/invite/decline',{id:i.id});},a);});}
+  if(soc.incoming.length){el('h3','','Friend requests',b);sbtn('Open requests ('+soc.incoming.length+')','',function(){openHub('requests');},b);}
+  el('h3','','Notifications',b);
+  if(!soc.notifs.length)el('p','note','Nothing here yet.',b);
+  soc.notifs.forEach(function(n){var r=el('div','hi'+(n.read?'':' w'),null,b);el('span','',n.text,r);el('small','',new Date(n.t).toLocaleString(),r);});
+}
+
+/* ---------- lobby (profile card, online friends, team) ---------- */
+function copyUid(){
+  var t=String(P.uid);function ok(){toast('UID copied: '+t);}
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){toast('Copy failed. Your UID is '+t);}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+}
+fillLobby=function(){
+  var li=loggedIn(),m=li&&soc?soc.me:null;
+  $('mName').textContent=P.name;$('mUid').textContent=li?P.uid:'No UID (guest)';$('lCopy').hidden=!li;
+  var av=$('lAv');av.textContent='';av.appendChild(avatar(P.ch,46));
+  $('mLvl').textContent='Lv '+(m?m.level:lvl());$('lBar').style.width=(m?m.levelPct:lvlPct())+'%';$('lXp').textContent=(m?m.xp:Math.floor(P.xp))+' XP';
+  $('mNote').textContent=li?'Online modes use real players only. Practice is offline against computer BOTs.':'Guest mode: offline practice only. Register or log in to get your UID, friends and teams.';
+  lobbyPanels();
+};
+function lobbyPanels(){
+  var fl=$('lFrList'),tl=$('lTmList'),tb=$('lTmBtns');fl.textContent='';tl.textContent='';tb.textContent='';
+  if(!loggedIn()){$('lFrH').textContent='Friends';el('p','note','Log in to see your friends.',fl);el('p','note','Log in to create a team.',tl);return;}
+  if(!soc){el('p','note','Loading...',fl);el('p','note','Loading...',tl);return;}
+  var on=soc.friends.filter(function(f){return f.status!=='offline';});
+  $('lFrH').textContent='Online friends ('+on.length+')';
+  if(!on.length)el('p','note','No friends online right now.',fl);
+  on.slice(0,8).forEach(function(f){var r=el('div','fr',null,fl);r.appendChild(avatar(f.ch,26));el('span','nm2',f.username,r);dot(f.status,r);
+    if(f.joinable)sbtn('Join','sm go2',function(){act('/team/join',{uid:f.uid});},r);
+    if(canInvite(f))sbtn('Invite','sm',function(){act('/invite/send',{uid:f.uid});},r);});
+  var t=soc.team;
+  if(!t){el('p','note','You are not in a team yet.',tl);sbtn('Create team','go2',function(){act('/team/create',{});},tb);return;}
+  var lead=t.leader===acct.uid,me=t.members.filter(function(m){return m.uid===acct.uid;})[0];
+  $('lTmH').textContent='Team ('+t.members.length+'/4) - '+SMODE[t.mode];
+  for(var i=0;i<4;i++){var m=t.members[i],r=el('div','fr',null,tl);
+    if(!m){el('span','nm2 empty','Empty slot',r);continue;}
+    r.appendChild(avatar(m.ch,26));var n=el('span','nm2',(m.leader?'\u2605 ':'')+m.username,r);el('small','','UID '+m.uid,n);dot(m.status,r);if(m.ready)el('i','rdy','\u2713',r);}
+  if(t.queue){var s=Math.max(0,Math.round((t.queue.left-(Date.now()-soc._t))/1000));el('p','note','Matchmaking '+SMODE[t.queue.mode]+'... '+s+'s',tb);if(lead)sbtn('Cancel','sm',function(){act('/team/cancel',{});},tb);}
+  else if(lead){['br','cs'].forEach(function(k){sbtn(k==='br'?'BR':'CS','sm'+(t.mode===k?' on':''),function(){act('/team/mode',{mode:k});},tb);});}
+  else sbtn(me&&me.ready?'Not ready':'Ready','sm'+(me&&me.ready?' on':' go2'),function(){act('/team/ready',{ready:!(me&&me.ready)});},tb);
+  sconfirm('Leave','sm bad',function(){act('/team/leave',{});},tb);
+}
+function lobbyStart(m){
+  if(m==='pr'){mode='pr';$('play').click();return;}
+  if(!loggedIn()){toast('Online matches need an account. Register or log in.');return;}
+  var t=soc&&soc.team;
+  if(t&&t.members.length>1){
+    if(t.leader!==acct.uid){toast('Only the team leader can start matchmaking');return;}
+    act('/team/mode',{mode:m}).then(function(j){if(j)return act('/team/start',{});});return;}
+  mode=m;$('play').click();
+}
+
+/* ---------- social hub (friends / requests / team / search / recent / blocked) ---------- */
+function openHub(tab){if(needLogin())return;hubTab=tab||hubTab||'friends';chatWith=null;go('hub');}
+function hubOpened(){hubRender();socRefresh(true);}
+function hubRender(){
+  document.querySelectorAll('[data-ht]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-ht')===hubTab&&!chatWith);});
+  var b=$('hBody'),keep=b.scrollTop;b.textContent='';
+  if(!soc){el('p','note','Loading...',b);return;}
+  if(chatWith)chatView(b);else({friends:tabFriends,requests:tabRequests,team:tabTeam,search:tabSearch,recent:tabRecent,blocked:tabBlocked})[hubTab](b);
+  b.scrollTop=keep;
+}
+document.querySelectorAll('[data-ht]').forEach(function(b){b.addEventListener('click',function(){hubTab=b.getAttribute('data-ht');chatWith=null;hubRender();});});
+function reportBtn(par,uid){
+  if(reportFor!==uid){sbtn('Report','bad',function(){reportFor=uid;hubRender();},par);return;}
+  var s=el('select','rsel',null,par);[['cheating','Cheating'],['abusive_chat','Abusive chat'],['harassment','Harassment'],['bad_name','Inappropriate name'],['other','Other']].forEach(function(o){var op=el('option','',o[1],s);op.value=o[0];});
+  sbtn('Send report','bad',function(){reportFor='';act('/report',{uid:uid,reason:s.value});},par);sbtn('Cancel','',function(){reportFor='';hubRender();},par);
+}
+function who(par,p,extra){var t=el('div','frn',null,par);el('b','',p.username,t);el('small','','UID '+p.uid+' \u00b7 Lv '+p.level+(extra||''),t);return t;}
+function tabFriends(b){
+  var bar=el('div','sortbar',null,b);el('span','note','Sort:',bar);
+  [['status','Online first'],['name','Name'],['level','Level']].forEach(function(k){sbtn(k[1],'sm'+(sortBy===k[0]?' on':''),function(){sortBy=k[0];hubRender();},bar);});
+  var list=soc.friends.slice();
+  if(sortBy==='name')list.sort(byName);else if(sortBy==='level')list.sort(function(a,c){return c.level-a.level||byName(a,c);});
+  if(!list.length){el('p','note','No friends yet. Open Search and add a player by UID.',b);return;}
+  list.forEach(function(f){
+    var w=el('div','fr2'+(openRow===f.uid?' open':''),null,b),r=el('div','frt',null,w);
+    r.appendChild(avatar(f.ch,34));who(r,f);el('span','stt '+f.status,STAT[f.status],r);if(unread[f.uid])el('i','bdg',unread[f.uid],r);
+    r.addEventListener('click',function(){openRow=openRow===f.uid?'':f.uid;hubRender();});
+    if(openRow!==f.uid)return;
+    var a=el('div','acts',null,w);
+    sbtn('Chat','',function(){openChat(f);},a);
+    if(canInvite(f))sbtn('Invite to lobby','go2',function(){act('/invite/send',{uid:f.uid});},a);
+    if(f.joinable)sbtn('Join friend','go2',function(){act('/team/join',{uid:f.uid});},a);
+    sbtn('Profile','',function(){hubTab='search';srch.q=f.uid;doSearch();},a);
+    sconfirm('Remove','bad',function(){act('/friend/remove',{uid:f.uid},'Friend removed');},a);
+    sconfirm('Block','bad',function(){act('/block',{uid:f.uid},'Player blocked');},a);
+    reportBtn(a,f.uid);
+  });
+}
+function tabRequests(b){
+  el('h3','','Incoming requests',b);if(!soc.incoming.length)el('p','note','No incoming requests.',b);
+  soc.incoming.forEach(function(p){var r=el('div','fr2',null,b),t=el('div','frt',null,r);t.appendChild(avatar(p.ch,34));who(t,p);
+    var a=el('div','acts',null,r);sbtn('Accept','go2',function(){act('/friend/accept',{uid:p.uid});},a);sbtn('Reject','',function(){act('/friend/reject',{uid:p.uid});},a);});
+  el('h3','','Sent requests',b);if(!soc.outgoing.length)el('p','note','No pending requests.',b);
+  soc.outgoing.forEach(function(p){var r=el('div','fr2',null,b),t=el('div','frt',null,r);t.appendChild(avatar(p.ch,34));who(t,p);
+    var a=el('div','acts',null,r);sbtn('Cancel request','',function(){act('/friend/cancel',{uid:p.uid},'Request cancelled');},a);});
+}
+function tabTeam(b){
+  var t=soc.team,lead=t&&t.leader===acct.uid;
+  if(!t){el('p','note','You are not in a team. Create one, or invite a friend below (a team is created for you). Squads have up to 4 players.',b);sbtn('Create team','go2',function(){act('/team/create',{});},b);}
+  else{
+    el('h3','','Squad ('+t.members.length+'/4) - '+SMODE[t.mode],b);
+    t.members.forEach(function(m){var r=el('div','fr2',null,b),h=el('div','frt',null,r);h.appendChild(avatar(m.ch,34));who(h,m,m.leader?' \u00b7 Leader':'');dot(m.status,h);el('span','stt '+m.status,STAT[m.status],h);if(m.ready)el('i','rdy','\u2713 Ready',h);
+      if(lead&&m.uid!==acct.uid){var a=el('div','acts',null,r);sbtn('Promote to leader','',function(){act('/team/promote',{uid:m.uid});},a);sconfirm('Remove','bad',function(){act('/team/kick',{uid:m.uid});},a);}});
+    var c=el('div','acts',null,b);
+    if(lead){
+      ['br','cs'].forEach(function(k){sbtn(SMODE[k],(t.mode===k?'on':''),function(){act('/team/mode',{mode:k});},c);});
+      sbtn('Friends can join: '+(t.open?'On':'Off'),t.open?'on':'',function(){act('/team/open',{open:!t.open});},c);
+      if(t.queue)sbtn('Cancel matchmaking','bad',function(){act('/team/cancel',{});},c);else sbtn('Start matchmaking','go2',function(){act('/team/start',{});},c);
+    }else{var me=t.members.filter(function(m){return m.uid===acct.uid;})[0];sbtn(me&&me.ready?'Not ready':'Ready',me&&me.ready?'on':'go2',function(){act('/team/ready',{ready:!(me&&me.ready)});},c);}
+    sconfirm('Leave team','bad',function(){act('/team/leave',{});},c);
+  }
+  el('h3','','Invite friends',b);
+  var inv=soc.friends.filter(canInvite);if(!inv.length)el('p','note','No friends available to invite. Friends must be online.',b);
+  inv.forEach(function(f){var r=el('div','fr2',null,b),h=el('div','frt',null,r);h.appendChild(avatar(f.ch,30));who(h,f);sbtn('Invite','go2',function(){act('/invite/send',{uid:f.uid});},h);});
+  if(t){el('h3','','Team chat',b);var box=el('div','cbox',null,b);box.id='tcBox';(t.chat||[]).forEach(function(m){cLine(box,m,acct&&m.f===acct.uid,true);});box.scrollTop=box.scrollHeight;
+    var f=el('div','cin',null,b),inp=el('input','',null,f);inp.type='text';inp.maxLength=200;inp.placeholder='Message your team';inp.id='tcInp';
+    var send=function(){var x=inp.value.trim();if(!x)return;inp.value='';api('/chat',{team:true,text:x}).catch(fail);};sbtn('Send','',send,f);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});}
+}
+function cLine(box,m,mine,team){var d=el('div','cl'+(mine?' me':'')+(m.f===''&&team?' sys':''),null,box);if(m.f||!team)el('b','',mine?'You':m.n,d);d.appendChild(document.createTextNode((m.f||!team?': ':'')+m.txt));box.scrollTop=box.scrollHeight;}
+function openChat(f){chatWith=f;chatMsgs=[];unread[f.uid]=0;renderBadges();hubRender();api('/chat?with='+encodeURIComponent(f.uid)).then(function(j){if(chatWith&&chatWith.uid===f.uid){chatMsgs=j.messages;hubRender();}}).catch(fail);}
+function chatView(b){
+  var h=el('div','chh',null,b);sbtn('Back','sm',function(){chatWith=null;hubRender();},h);h.appendChild(avatar(chatWith.ch,26));el('b','',chatWith.username,h);
+  var box=el('div','cbox',null,b);box.id='cBox';chatMsgs.forEach(function(m){cLine(box,m,m.f===acct.uid);});
+  var f=el('div','cin',null,b),inp=el('input','',null,f);inp.type='text';inp.maxLength=200;inp.placeholder='Message (max 200 characters)';inp.id='cInp';
+  var send=function(){var t=inp.value.trim();if(!t)return;inp.value='';api('/chat',{uid:chatWith.uid,text:t}).catch(fail);};
+  sbtn('Send','',send,f);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+  el('p','note','Messages are filtered. Use Block or Report for abuse. You can turn off private messages in Blocked > Privacy.',b);
+}
+function chatAppend(m){var box=$('cBox');if(!box)return;chatMsgs.push(m);cLine(box,m,m.f===acct.uid);}
+function doSearch(){
+  var q=srch.q;srch.res=null;srch.msg='';
+  if(!q){srch.msg='Type a UID or a username';hubRender();return;}
+  var req=/^\d+$/.test(q)?api('/player/'+encodeURIComponent(q)).then(function(j){return [j.player];}):api('/search?q='+encodeURIComponent(q)).then(function(j){return j.results;});
+  req.then(function(r){srch.res=r;if(!r.length)srch.msg='Player Not Found';hubRender();}).catch(function(e){srch.res=[];srch.msg=e.status===404?'Player Not Found':e.message;hubRender();});
+}
+function playerCard(par,p){
+  var c=el('div','pc',null,par),h=el('div','frt',null,c);h.appendChild(avatar(p.ch,38));
+  var t=el('div','frn',null,h);var n=el('b','',p.username,t);flag(n);el('small','','UID '+p.uid+' \u00b7 Lv '+p.level+' \u00b7 '+p.matches+' matches \u00b7 '+p.wins+' wins',t);
+  if(p.status&&p.status!=='hidden')el('span','stt '+p.status,STAT[p.status],h);
+  var bd=el('div','chips',null,c);(p.badges||[]).forEach(function(x){el('span','chip',x.name,bd);});
+  var a=el('div','acts',null,c),again=function(){return function(){doSearch();};};
+  if(p.relation==='self'){el('span','note','This is you',a);return;}
+  var f=findFriend(p.uid);
+  if(p.relation==='none')sbtn('Add friend','go2',function(){act('/friend/request',{uid:p.uid}).then(doSearch);},a);
+  if(p.relation==='outgoing')sbtn('Cancel request','',function(){act('/friend/cancel',{uid:p.uid},'Request cancelled').then(doSearch);},a);
+  if(p.relation==='incoming'){sbtn('Accept','go2',function(){act('/friend/accept',{uid:p.uid}).then(doSearch);},a);sbtn('Reject','',function(){act('/friend/reject',{uid:p.uid}).then(doSearch);},a);}
+  if(p.relation==='friend'&&f){sbtn('Chat','',function(){openChat(f);},a);if(canInvite(f))sbtn('Invite','go2',function(){act('/invite/send',{uid:f.uid});},a);sconfirm('Remove','bad',function(){act('/friend/remove',{uid:p.uid},'Friend removed').then(doSearch);},a);}
+  if(p.relation==='blocked')sbtn('Unblock','',function(){act('/unblock',{uid:p.uid},'Player unblocked').then(doSearch);},a);
+  else{sconfirm('Block','bad',function(){act('/block',{uid:p.uid},'Player blocked').then(doSearch);},a);reportBtn(a,p.uid);}
+}
+function tabSearch(b){
+  var f=el('div','cin',null,b),inp=el('input','',null,f);inp.type='text';inp.id='sInp';inp.maxLength=16;inp.placeholder='Player UID (numbers) or username';inp.value=srch.q;
+  var go_=function(){srch.q=inp.value.trim();doSearch();};sbtn('Search','go2',go_,f);inp.addEventListener('keydown',function(e){if(e.key==='Enter')go_();});
+  if(srch.msg)el('p','note',srch.msg,b);(srch.res||[]).forEach(function(p){playerCard(b,p);});
+  if(srch.res===null&&!srch.msg)el('p','note','Search any player by their numeric UID. Your own UID is shown in the lobby.',b);
+}
+function tabRecent(b){
+  if(!soc.recent.length){el('p','note','No recent teammates yet. They appear after you join a team or play a squad match.',b);return;}
+  soc.recent.forEach(function(p){var r=el('div','fr2',null,b),h=el('div','frt',null,r);h.appendChild(avatar(p.ch,34));who(h,p);
+    var a=el('div','acts',null,r);
+    if(p.relation==='none')sbtn('Add friend','go2',function(){act('/friend/request',{uid:p.uid});},a);else if(p.relation==='friend')el('span','note','Friend',a);else if(p.relation==='outgoing')el('span','note','Request sent',a);
+    sconfirm('Block','bad',function(){act('/block',{uid:p.uid},'Player blocked');},a);});
+}
+function tabBlocked(b){
+  var pr=soc.me.privacy;el('h3','','Privacy',b);var a=el('div','acts',null,b);
+  sbtn('Private messages: '+(pr.dm==='friends'?'Friends only':'Nobody'),'',function(){put('/privacy',{dm:pr.dm==='friends'?'nobody':'friends',req:pr.req});},a);
+  sbtn('Friend requests: '+(pr.req?'Allowed':'Off'),'',function(){put('/privacy',{dm:pr.dm,req:!pr.req});},a);
+  el('h3','','Blocked players',b);if(!soc.blocked.length)el('p','note','You have not blocked anyone.',b);
+  soc.blocked.forEach(function(p){var r=el('div','fr2',null,b),h=el('div','frt',null,r);h.appendChild(avatar(p.ch,34));who(h,p);sbtn('Unblock','',function(){act('/unblock',{uid:p.uid},'Player unblocked');},h);});
+}
+
+/* ---------- profile (server data), inventory, weapon collection ---------- */
+function profFill(){
+  var b=$('pExtra');b.textContent='';
+  if(!loggedIn()){el('p','note','Guest profile. Register to get a permanent UID, friends, teams and saved match history.',b);return;}
+  el('p','note','Loading profile from the server...',b);
+  api('/profile/me').then(function(j){
+    var p=j.profile;b.textContent='';
+    $('pNote').textContent='Your UID and username are permanent. The numbers below come from the server.';
+    var top=el('div','ptop',null,b);top.appendChild(avatar(p.ch,54));var t=el('div','',null,top),n=el('div','',null,t);el('b','',p.username,n);flag(n);el('small','','Member since '+new Date(p.created).toLocaleDateString(),t);
+    $('pStats').textContent='Level '+p.level+' \u00b7 '+p.xp+' XP';$('pBar').style.width=p.levelPct+'%';
+    var g=el('div','stg',null,b);[['Matches',p.matches],['Wins',p.wins],['Kills',p.kills],['Win rate',p.matches?Math.round(p.wins/p.matches*100)+'%':'-'],['Friends',p.friends]].forEach(function(s){var c=el('div','st',null,g);el('b','',s[1],c);el('small','',s[0],c);});
+    var ch=CHARS[p.ch]||CHARS[0];el('p','sub','Equipped outfit: '+ch.name+' ('+ch.role+') \u00b7 Favorite weapon: '+(p.favWeapon||'none yet'),b);
+    el('h3','','Achievement badges',b);var bd=el('div','chips',null,b);if(!p.badges.length)el('span','note','No badges yet. Win matches and make friends.',bd);p.badges.forEach(function(x){el('span','chip',x.name,bd);});
+    el('h3','','Match history',b);if(!p.history.length)el('p','note','No online matches played yet.',b);
+    p.history.forEach(function(h){var r=el('div','hi'+(h.won?' w':''),null,b);el('b','',h.won?'WIN':'LOSS',r);el('span','',(SMODE[h.mode]||h.mode)+(h.sq?' (squad)':'')+' \u00b7 '+h.k+' kills \u00b7 +'+h.xp+' XP',r);el('small','',new Date(h.t).toLocaleString(),r);});
+  }).catch(function(e){b.textContent='';el('p','note',e.message==='NOSERVER'?'Server not reachable':e.message,b);});
+}
+function invOpen(){
+  var b=$('iBody');b.textContent='';
+  var g=el('div','stg',null,b);[['Coins',P.coins],['Heroes',CHARS.length],['Emotes',4]].forEach(function(s){var c=el('div','st',null,g);el('b','',s[1],c);el('small','',s[0],c);});
+  el('h3','','Heroes',b);CHARS.forEach(function(c,i){var r=el('div','hi',null,b);r.appendChild(avatar(i,26));el('b','',c.name,r);el('span','',c.role+(i===P.ch?' \u00b7 equipped':''),r);});
+  el('p','note','All heroes are unlocked. Outfits, skins and other items are not part of this version.',b);
+}
+function wpnOpen(){
+  var b=$('wBody');b.textContent='';var W=(window.__wzi&&window.__wzi.combat&&window.__wzi.combat.WS)||[];
+  W.forEach(function(w,i){var r=el('div','hi',null,b);el('b','',w.n,r);el('span','','Damage '+w.dmg+(w.pel>1?' x'+w.pel:'')+' \u00b7 Magazine '+w.mag+' \u00b7 Range '+w.rng+' m',r);el('small','',i<3?'Practice and online matches':'Practice only',r);});
+  if(loggedIn()&&soc&&soc.me.favWeapon)el('p','sub','Your favorite weapon (most online kills): '+soc.me.favWeapon,b);
+}
+
+/* ---------- wiring ---------- */
+$('bFr').addEventListener('click',function(){openHub('friends');});
+$('bTm').addEventListener('click',function(){openHub('team');});
+$('bInv').addEventListener('click',function(){openHub('team');});
+$('bSrch').addEventListener('click',function(){openHub('search');});
+$('lFrAll').addEventListener('click',function(){openHub('friends');});
+$('lTmMore').addEventListener('click',function(){openHub('team');});
+$('lCopy').addEventListener('click',copyUid);
+$('gBR').addEventListener('click',function(){lobbyStart('br');});
+$('gCS').addEventListener('click',function(){lobbyStart('cs');});
+$('gPR').addEventListener('click',function(){lobbyStart('pr');});
+$('mRead').addEventListener('click',function(){if(!needLogin())act('/notifs/read',{});});
+$('mClear').addEventListener('click',function(){if(!needLogin())act('/notifs/clear',{});});
+var _enterLobby=enterLobby;enterLobby=function(j){_enterLobby(j);socStart();};
+$('logout').addEventListener('click',socStop);
+setInterval(function(){if(soc){invBanner();if(soc.team&&soc.team.queue&&!$('start').hidden)lobbyPanels();}},1000);
+window.__wzi=window.__wzi||{};window.__wzi.social={state:function(){return soc;},refresh:function(){socRefresh(true);},start:socStart,stop:socStop};
+/* ==== SOCIAL-CLIENT-END ==== */
 
 camDist=4.2;distCur=4.2;camPitch=0.18;go('auth');bootAuth();
 applySize();
